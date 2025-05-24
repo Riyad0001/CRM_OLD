@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-assets-path="assets/" data-template="vertical-menu-template-no-customizer">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Dashboard</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="assets/vendor/css/core.css" />
+    <link rel="stylesheet" href="assets/css/demo.css" />
+  </head>
+
+  <body>
+    <!-- Main Content -->
+    <div class="container py-5">
+      <h3 class="mb-4">📊 Dashboard Overview</h3>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-3 text-center">
+            <h5 class="mb-1">Users</h5>
+            <h2 id="user-count" class="text-primary">0</h2>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3 text-center">
+            <h5 class="mb-1">Sales</h5>
+            <h2 id="sales-count" class="text-success">$0</h2>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3 text-center">
+            <h5 class="mb-1">Visits</h5>
+            <h2 id="visit-count" class="text-warning">0</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS for Data Fetching -->
+    <script>
+      fetch("http://127.0.0.1:8000/api/dashboard/")
+        .then((res) => res.json())
+        .then((data) => {
+          document.getElementById("user-count").innerText = data.users;
+          document.getElementById("sales-count").innerText = "$" + data.sales;
+          document.getElementById("visit-count").innerText = data.visits;
+        })
+        .catch((err) => console.error("API fetch error:", err));
+    </script>
+  </body>
+</html>
